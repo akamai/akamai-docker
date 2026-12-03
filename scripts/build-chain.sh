@@ -41,12 +41,12 @@ build_img() {
 
   if [ "$#" == 2 ]; # $1=image, $2=Dockerfile
   then
-    docker build --platform linux/arm64 --force-rm -t $1:local-arm64 -f $2 ${DOCKER_BUILD_EXTRA_ARGS} "${labels[@]}" .
-    docker build --platform linux/amd64 --force-rm -t $1:local-amd64 -f $2 ${DOCKER_BUILD_EXTRA_ARGS} "${labels[@]}" .
+    docker build --provenance=false --sbom=false --platform linux/arm64 --force-rm -t $1:local-arm64 -f $2 ${DOCKER_BUILD_EXTRA_ARGS} "${labels[@]}" .
+    docker build --provenance=false --sbom=false --platform linux/amd64 --force-rm -t $1:local-amd64 -f $2 ${DOCKER_BUILD_EXTRA_ARGS} "${labels[@]}" .
   elif [ "$#" == 3 ]; # ..., $3=Base image
   then
-    docker build --platform linux/arm64 --force-rm -t $1:local-arm64 -f $2 ${DOCKER_BUILD_EXTRA_ARGS} "${labels[@]}" --build-arg BASE=$3:local-arm64 .
-    docker build --platform linux/amd64 --force-rm -t $1:local-amd64 -f $2 ${DOCKER_BUILD_EXTRA_ARGS} "${labels[@]}" --build-arg BASE=$3:local-amd64 .
+    docker build --provenance=false --sbom=false --platform linux/arm64 --force-rm -t $1:local-arm64 -f $2 ${DOCKER_BUILD_EXTRA_ARGS} "${labels[@]}" --build-arg BASE=$3:local-arm64 .
+    docker build --provenance=false --sbom=false --platform linux/amd64 --force-rm -t $1:local-amd64 -f $2 ${DOCKER_BUILD_EXTRA_ARGS} "${labels[@]}" --build-arg BASE=$3:local-amd64 .
   else
     echo "Unexpected number of arguments to build_img function: $#, failing"
     exit 1
