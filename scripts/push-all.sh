@@ -61,8 +61,10 @@ current_build_tags | grep -Ev "$DOCKER_REPOSITORY/(base|.*-chain)" |
       echo "Waiting 10 seconds for Docker Hub to sync layers..."
       sleep 10
       # couple the temporary tags into one manifest
-      docker manifest create "$image:$tag" --amend "$image:$ARMTAG" --amend "$image:$AMDTAG"
-      docker manifest push "$image:$tag"
+      docker buildx imagetools create \
+        --tag "$image:$tag" \
+        "$image:$ARMTAG" \
+        "$image:$AMDTAG"
       # remove temporary tags
       remove_tag "$image" "$ARMTAG"
       remove_tag "$image" "$AMDTAG"
