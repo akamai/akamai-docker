@@ -1,5 +1,12 @@
 # Release notes
 
+## v3.0.4 (Dec 7, 2026)
+
+* Upgraded Akamai Terraform Provider to `v12.1.0`.
+* Resolved multiple security vulnerabilities across Docker images:
+  * Upgraded Alpine packages in the `base` image (and all images built on it) to address vulnerabilities in `busybox`, `openssl`, and `zlib`.
+  * Updated Node.js dependencies to address vulnerabilities in `appsec`, `edgeworkers`, and `sandbox` images.
+
 ## v3.0.3 (Nov 6, 2026)
 
 * Upgraded Akamai Terraform Provider to `v12.0.0`.

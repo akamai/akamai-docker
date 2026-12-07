@@ -10,13 +10,14 @@ ARG BASE=akamai/base
 
 FROM node:24-alpine3.24 AS builder
 
-RUN apk add --no-cache git npm jq \
+RUN apk add --no-cache git npm \
   # install cli-edgeworkers from git
   && git clone --depth 1 https://github.com/akamai/cli-edgeworkers.git \
   && cd cli-edgeworkers \
   # Fix security vulnerabilities
-  && jq '.overrides["axios"] = "^1.15.2" | .overrides["brace-expansion"] = "^5.0.5" | .overrides["follow-redirects"] = "^1.16.2" | .overrides["uuid"] = "^11.1.1"' \
-    package.json > package.json.tmp && mv package.json.tmp package.json \
+  && npm pkg set overrides.axios="^1.15.2" overrides.brace-expansion="^5.0.5" \
+    overrides.follow-redirects="^1.16.2" overrides.uuid="^11.1.1" \
+    dependencies.tar="^7.5.24" overrides.tar="^7.5.24" \
   # we need dev dependencies to transpile
   && npm install \
   # fix TS error: cast AxiosHeaderValue to string for .indexOf() call (axios >=1.7 widened the type)
